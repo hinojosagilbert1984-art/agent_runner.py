@@ -36,7 +36,7 @@ function createCartItem(item) {
   );
 
   const qty = document.createElement('span');
-  qty.textContent = String(item.qty);
+  qty.textContent = item.qty;
   controls.append(qty);
 
   controls.append(
