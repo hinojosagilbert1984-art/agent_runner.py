@@ -1,5 +1,14 @@
 const cart = new Map();
 
+function escHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 const menuToggle = document.getElementById('menuToggle');
 const mainNav = document.getElementById('mainNav');
 const cartTrigger = document.getElementById('cartTrigger');
@@ -26,13 +35,13 @@ function updateCartView() {
     .map(
       (item) => `
       <div class="cart-item">
-        <strong>${item.name}</strong>
+        <strong>${escHtml(item.name)}</strong>
         <p>$${item.price.toFixed(2)}</p>
         <div class="qty-controls">
-          <button data-action="decrease" data-name="${item.name}" aria-label="Decrease quantity">−</button>
+          <button data-action="decrease" data-name="${escHtml(item.name)}" aria-label="Decrease quantity for ${escHtml(item.name)}">−</button>
           <span>${item.qty}</span>
-          <button data-action="increase" data-name="${item.name}" aria-label="Increase quantity">+</button>
-          <button data-action="remove" data-name="${item.name}" aria-label="Remove item">✕</button>
+          <button data-action="increase" data-name="${escHtml(item.name)}" aria-label="Increase quantity for ${escHtml(item.name)}">+</button>
+          <button data-action="remove" data-name="${escHtml(item.name)}" aria-label="Remove ${escHtml(item.name)}">✕</button>
         </div>
       </div>`
     )
