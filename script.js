@@ -169,14 +169,14 @@ document.getElementById('checkoutBtn').addEventListener('click', () => {
   cart.clear();
   updateCartView();
   closeCartPanel();
-  showToast('🎟️ Order confirmed! Check your email for tickets.');
+  showToast('Order confirmed! Check your email for tickets.');
 });
 
 if (contactForm) {
   contactForm.addEventListener('submit', (event) => {
     event.preventDefault();
     contactForm.reset();
-    showToast('✉️ Message sent! We\'ll get back to you shortly.');
+    showToast('Message sent! We\'ll get back to you shortly.');
   });
 }
 
