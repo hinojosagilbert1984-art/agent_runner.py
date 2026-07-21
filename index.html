@@ -21,7 +21,7 @@
         <a href="#home">Home</a>
         <a href="#events">Events</a>
         <a href="#tickets">My Tickets</a>
-        <a href="#contact">Contact</a>
+        <a href="#contact-section">Contact</a>
       </nav>
       <button class="cart-trigger" id="cartTrigger" aria-label="Open cart" aria-controls="cartPanel" aria-expanded="false">
         🛒 <span class="cart-badge" id="cartCount">0</span>
@@ -100,28 +100,34 @@
         <div class="tiers-grid">
           <article class="tier-card">
             <h3>General Admission</h3>
+            <p class="tier-price">From <strong>$28</strong></p>
             <ul>
               <li>Standard entry access</li>
               <li>Mobile digital ticket</li>
               <li>Email support</li>
             </ul>
+            <a class="btn btn-outline" href="#events">Select</a>
           </article>
           <article class="tier-card">
             <h3>Standard</h3>
+            <p class="tier-price">From <strong>$49</strong></p>
             <ul>
               <li>Priority check-in</li>
               <li>Flexible ticket transfer</li>
               <li>Member-only offers</li>
             </ul>
+            <a class="btn btn-outline" href="#events">Select</a>
           </article>
           <article class="tier-card popular">
             <span class="pill">Most Popular</span>
             <h3>VIP</h3>
+            <p class="tier-price">From <strong>$99</strong></p>
             <ul>
               <li>Front row / premium seating</li>
               <li>Exclusive lounge access</li>
               <li>VIP loyalty rewards</li>
             </ul>
+            <a class="btn btn-primary" href="#events">Select</a>
           </article>
         </div>
       </div>
@@ -134,12 +140,40 @@
           <p>Save tickets, coupons, membership cards, and loyalty passes instantly to your preferred wallet app.</p>
         </div>
         <div class="wallet-cards">
-          <article><h3> Apple Wallet</h3><p>Tap to save and scan at entry.</p></article>
+          <article><h3>🍎 Apple Wallet</h3><p>Tap to save and scan at entry.</p></article>
           <article><h3>🤖 Google Wallet</h3><p>Store passes and manage perks.</p></article>
         </div>
       </div>
     </section>
   </main>
+
+  <section class="section contact-section" id="contact-section">
+    <div class="container">
+      <h2>Get in Touch</h2>
+      <p class="contact-sub">Have a question or need help with your tickets? Send us a message.</p>
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="contactName">Name</label>
+            <input type="text" id="contactName" name="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">Email</label>
+            <input type="email" id="contactEmail" name="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="contactMessage">Message</label>
+          <textarea id="contactMessage" name="message" rows="5" placeholder="How can we help?" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="cart-overlay" id="cartOverlay" aria-hidden="true"></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <aside class="cart-panel" id="cartPanel" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
     <div class="cart-header">
@@ -155,7 +189,7 @@
     </div>
   </aside>
 
-  <footer class="site-footer" id="contact">
+  <footer class="site-footer">
     <div class="container footer-grid">
       <div>
         <a href="#home" class="logo"><span class="logo-icon">🎟️</span><span>Tix4u</span></a>

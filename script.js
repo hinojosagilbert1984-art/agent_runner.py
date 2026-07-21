@@ -5,9 +5,37 @@ const mainNav = document.getElementById('mainNav');
 const cartTrigger = document.getElementById('cartTrigger');
 const closeCart = document.getElementById('closeCart');
 const cartPanel = document.getElementById('cartPanel');
+const cartOverlay = document.getElementById('cartOverlay');
 const cartItems = document.getElementById('cartItems');
 const cartTotal = document.getElementById('cartTotal');
 const cartCount = document.getElementById('cartCount');
+const toast = document.getElementById('toast');
+const contactForm = document.getElementById('contactForm');
+
+let toastTimer = null;
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+function openCart() {
+  cartPanel.classList.add('open');
+  cartPanel.setAttribute('aria-hidden', 'false');
+  cartOverlay.classList.add('open');
+  cartOverlay.setAttribute('aria-hidden', 'false');
+  cartTrigger.setAttribute('aria-expanded', 'true');
+}
+
+function closeCartPanel() {
+  cartPanel.classList.remove('open');
+  cartPanel.setAttribute('aria-hidden', 'true');
+  cartOverlay.classList.remove('open');
+  cartOverlay.setAttribute('aria-hidden', 'true');
+  cartTrigger.setAttribute('aria-expanded', 'false');
+}
 
 function updateCartView() {
   const entries = [...cart.values()];
@@ -82,26 +110,34 @@ menuToggle.addEventListener('click', () => {
   menuToggle.setAttribute('aria-expanded', String(isOpen));
 });
 
-cartTrigger.addEventListener('click', () => {
-  cartPanel.classList.add('open');
-  cartPanel.setAttribute('aria-hidden', 'false');
-  cartTrigger.setAttribute('aria-expanded', 'true');
+mainNav.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => {
+    mainNav.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  });
 });
 
-closeCart.addEventListener('click', () => {
-  cartPanel.classList.remove('open');
-  cartPanel.setAttribute('aria-hidden', 'true');
-  cartTrigger.setAttribute('aria-expanded', 'false');
+document.addEventListener('click', (event) => {
+  if (
+    mainNav.classList.contains('open') &&
+    !mainNav.contains(event.target) &&
+    !menuToggle.contains(event.target)
+  ) {
+    mainNav.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }
 });
+
+cartTrigger.addEventListener('click', openCart);
+closeCart.addEventListener('click', closeCartPanel);
+cartOverlay.addEventListener('click', closeCartPanel);
 
 document.querySelectorAll('.add-cart').forEach((button) => {
   button.addEventListener('click', () => {
     const name = button.dataset.name;
     const price = Number(button.dataset.price);
     addToCart(name, price);
-    cartPanel.classList.add('open');
-    cartPanel.setAttribute('aria-hidden', 'false');
-    cartTrigger.setAttribute('aria-expanded', 'true');
+    openCart();
   });
 });
 
@@ -122,5 +158,25 @@ cartItems.addEventListener('click', (event) => {
 
   updateCartView();
 });
+
+document.querySelector('.cart-footer .btn-primary').addEventListener('click', () => {
+  if (!cart.size) return;
+  cart.clear();
+  updateCartView();
+  closeCartPanel();
+  showToast('🎟️ Order confirmed! Check your email for tickets.');
+});
+
+if (contactForm) {
+  contactForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const name = contactForm.elements['name'].value.trim();
+    const email = contactForm.elements['email'].value.trim();
+    const message = contactForm.elements['message'].value.trim();
+    if (!name || !email || !message) return;
+    contactForm.reset();
+    showToast('✉️ Message sent! We\'ll get back to you shortly.');
+  });
+}
 
 updateCartView();
