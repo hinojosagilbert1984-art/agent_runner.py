@@ -17,26 +17,54 @@ function updateCartView() {
   cartCount.textContent = totalQty;
   cartTotal.textContent = `$${totalPrice.toFixed(2)}`;
 
+  cartItems.innerHTML = '';
+
   if (!entries.length) {
-    cartItems.innerHTML = '<p class="empty">No tickets selected yet.</p>';
+    const p = document.createElement('p');
+    p.className = 'empty';
+    p.textContent = 'No tickets selected yet.';
+    cartItems.appendChild(p);
     return;
   }
 
-  cartItems.innerHTML = entries
-    .map(
-      (item) => `
-      <div class="cart-item">
-        <strong>${item.name}</strong>
-        <p>$${item.price.toFixed(2)}</p>
-        <div class="qty-controls">
-          <button data-action="decrease" data-name="${item.name}" aria-label="Decrease quantity">−</button>
-          <span>${item.qty}</span>
-          <button data-action="increase" data-name="${item.name}" aria-label="Increase quantity">+</button>
-          <button data-action="remove" data-name="${item.name}" aria-label="Remove item">✕</button>
-        </div>
-      </div>`
-    )
-    .join('');
+  entries.forEach((item) => {
+    const div = document.createElement('div');
+    div.className = 'cart-item';
+
+    const strong = document.createElement('strong');
+    strong.textContent = item.name;
+
+    const p = document.createElement('p');
+    p.textContent = `$${item.price.toFixed(2)}`;
+
+    const qtyControls = document.createElement('div');
+    qtyControls.className = 'qty-controls';
+
+    const decreaseBtn = document.createElement('button');
+    decreaseBtn.dataset.action = 'decrease';
+    decreaseBtn.dataset.name = item.name;
+    decreaseBtn.setAttribute('aria-label', 'Decrease quantity');
+    decreaseBtn.textContent = '−';
+
+    const qtySpan = document.createElement('span');
+    qtySpan.textContent = item.qty;
+
+    const increaseBtn = document.createElement('button');
+    increaseBtn.dataset.action = 'increase';
+    increaseBtn.dataset.name = item.name;
+    increaseBtn.setAttribute('aria-label', 'Increase quantity');
+    increaseBtn.textContent = '+';
+
+    const removeBtn = document.createElement('button');
+    removeBtn.dataset.action = 'remove';
+    removeBtn.dataset.name = item.name;
+    removeBtn.setAttribute('aria-label', 'Remove item');
+    removeBtn.textContent = '✕';
+
+    qtyControls.append(decreaseBtn, qtySpan, increaseBtn, removeBtn);
+    div.append(strong, p, qtyControls);
+    cartItems.appendChild(div);
+  });
 }
 
 function addToCart(name, price) {
@@ -57,11 +85,13 @@ menuToggle.addEventListener('click', () => {
 cartTrigger.addEventListener('click', () => {
   cartPanel.classList.add('open');
   cartPanel.setAttribute('aria-hidden', 'false');
+  cartTrigger.setAttribute('aria-expanded', 'true');
 });
 
 closeCart.addEventListener('click', () => {
   cartPanel.classList.remove('open');
   cartPanel.setAttribute('aria-hidden', 'true');
+  cartTrigger.setAttribute('aria-expanded', 'false');
 });
 
 document.querySelectorAll('.add-cart').forEach((button) => {
@@ -71,6 +101,7 @@ document.querySelectorAll('.add-cart').forEach((button) => {
     addToCart(name, price);
     cartPanel.classList.add('open');
     cartPanel.setAttribute('aria-hidden', 'false');
+    cartTrigger.setAttribute('aria-expanded', 'true');
   });
 });
 

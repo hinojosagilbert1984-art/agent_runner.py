@@ -75,7 +75,7 @@ a {
 .nav {
   display: none;
   position: absolute;
-  top: 62px;
+  top: 100%;
   left: 0;
   right: 0;
   background: #151515;
