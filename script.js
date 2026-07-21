@@ -1,14 +1,5 @@
 const cart = new Map();
 
-function escHtml(str) {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-
 const menuToggle = document.getElementById('menuToggle');
 const mainNav = document.getElementById('mainNav');
 const cartTrigger = document.getElementById('cartTrigger');
@@ -17,6 +8,45 @@ const cartPanel = document.getElementById('cartPanel');
 const cartItems = document.getElementById('cartItems');
 const cartTotal = document.getElementById('cartTotal');
 const cartCount = document.getElementById('cartCount');
+
+function createCartButton(action, name, label, text) {
+  const button = document.createElement('button');
+  button.dataset.action = action;
+  button.dataset.name = name;
+  button.setAttribute('aria-label', label);
+  button.textContent = text;
+  return button;
+}
+
+function createCartItem(item) {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'cart-item';
+
+  const title = document.createElement('strong');
+  title.innerText = item.name;
+
+  const price = document.createElement('p');
+  price.innerText = `$${item.price.toFixed(2)}`;
+
+  const controls = document.createElement('div');
+  controls.className = 'qty-controls';
+
+  controls.append(
+    createCartButton('decrease', item.name, `Decrease quantity for ${item.name}`, '−')
+  );
+
+  const qty = document.createElement('span');
+  qty.innerText = String(item.qty);
+  controls.append(qty);
+
+  controls.append(
+    createCartButton('increase', item.name, `Increase quantity for ${item.name}`, '+'),
+    createCartButton('remove', item.name, `Remove ${item.name}`, '✕')
+  );
+
+  wrapper.append(title, price, controls);
+  return wrapper;
+}
 
 function updateCartView() {
   const entries = [...cart.values()];
@@ -27,25 +57,14 @@ function updateCartView() {
   cartTotal.textContent = `$${totalPrice.toFixed(2)}`;
 
   if (!entries.length) {
-    cartItems.innerHTML = '<p class="empty">No tickets selected yet.</p>';
+    const emptyState = document.createElement('p');
+    emptyState.className = 'empty';
+    emptyState.innerText = 'No tickets selected yet.';
+    cartItems.replaceChildren(emptyState);
     return;
   }
 
-  cartItems.innerHTML = entries
-    .map(
-      (item) => `
-      <div class="cart-item">
-        <strong>${escHtml(item.name)}</strong>
-        <p>$${item.price.toFixed(2)}</p>
-        <div class="qty-controls">
-          <button data-action="decrease" data-name="${escHtml(item.name)}" aria-label="Decrease quantity for ${escHtml(item.name)}">−</button>
-          <span>${item.qty}</span>
-          <button data-action="increase" data-name="${escHtml(item.name)}" aria-label="Increase quantity for ${escHtml(item.name)}">+</button>
-          <button data-action="remove" data-name="${escHtml(item.name)}" aria-label="Remove ${escHtml(item.name)}">✕</button>
-        </div>
-      </div>`
-    )
-    .join('');
+  cartItems.replaceChildren(...entries.map(createCartItem));
 }
 
 function addToCart(name, price) {
