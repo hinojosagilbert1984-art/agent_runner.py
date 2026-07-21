@@ -12,11 +12,13 @@ const cartCount = document.getElementById('cartCount');
 const toast = document.getElementById('toast');
 const contactForm = document.getElementById('contactForm');
 
+let toastTimer;
+
 function showToast(message) {
-  clearTimeout(toast.dataset.timer);
+  clearTimeout(toastTimer);
   toast.textContent = message;
   toast.classList.add('show');
-  toast.dataset.timer = setTimeout(() => toast.classList.remove('show'), 3000);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
 }
 
 function openCart() {
