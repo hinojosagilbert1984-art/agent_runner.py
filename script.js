@@ -16,6 +16,10 @@ let toastTimer;
 
 function showToast(message) {
   clearTimeout(toastTimer);
+  toast.classList.remove('show');
+  // Force a reflow so screen readers detect the content change in the aria-live region
+  // eslint-disable-next-line no-unused-expressions
+  toast.offsetHeight;
   toast.textContent = message;
   toast.classList.add('show');
   toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
@@ -157,7 +161,7 @@ cartItems.addEventListener('click', (event) => {
   updateCartView();
 });
 
-document.querySelector('.cart-footer .btn-primary').addEventListener('click', () => {
+document.getElementById('checkoutBtn').addEventListener('click', () => {
   if (!cart.size) {
     showToast('Your cart is empty.');
     return;
