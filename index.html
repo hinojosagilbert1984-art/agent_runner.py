@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tix4u | Digital Event Tickets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="home">
+    <div class="container nav-wrap">
+      <a href="#home" class="logo" aria-label="Tix4u home">
+        <span class="logo-icon">🎟️</span>
+        <span>Tix4u</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <nav class="nav" id="mainNav">
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#tickets">My Tickets</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="cart-trigger" id="cartTrigger" aria-label="Open cart">
+        🛒 <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <h1>Your Gateway to Unforgettable Events</h1>
+        <p>Buy secure digital tickets in seconds and keep everything in your wallet.</p>
+        <a class="btn btn-primary" href="#events">Browse Events</a>
+      </div>
+    </section>
+
+    <section class="section" id="events">
+      <div class="container">
+        <h2>Featured Events</h2>
+        <div class="events-grid" id="eventsGrid">
+          <article class="event-card">
+            <img src="https://placehold.co/600x400/111111/E63946?text=Concert" alt="Concert event" />
+            <div class="event-body">
+              <h3>Neon Night Concert</h3>
+              <p>Aug 15, 2026 • Skyline Arena</p>
+              <div class="event-footer"><span>$49.00</span><button class="btn add-cart" data-name="Neon Night Concert" data-price="49">Get Tickets</button></div>
+            </div>
+          </article>
+          <article class="event-card">
+            <img src="https://placehold.co/600x400/111111/E63946?text=Theater" alt="Theater event" />
+            <div class="event-body">
+              <h3>Broadway Lights</h3>
+              <p>Sep 2, 2026 • Grand Theater</p>
+              <div class="event-footer"><span>$64.00</span><button class="btn add-cart" data-name="Broadway Lights" data-price="64">Get Tickets</button></div>
+            </div>
+          </article>
+          <article class="event-card">
+            <img src="https://placehold.co/600x400/111111/E63946?text=Sports" alt="Sports event" />
+            <div class="event-body">
+              <h3>Championship Derby</h3>
+              <p>Oct 11, 2026 • Titan Stadium</p>
+              <div class="event-footer"><span>$75.00</span><button class="btn add-cart" data-name="Championship Derby" data-price="75">Get Tickets</button></div>
+            </div>
+          </article>
+          <article class="event-card">
+            <img src="https://placehold.co/600x400/111111/E63946?text=Museum" alt="Museum event" />
+            <div class="event-body">
+              <h3>Future of Art Expo</h3>
+              <p>Nov 6, 2026 • Metro Museum</p>
+              <div class="event-footer"><span>$28.00</span><button class="btn add-cart" data-name="Future of Art Expo" data-price="28">Get Tickets</button></div>
+            </div>
+          </article>
+          <article class="event-card">
+            <img src="https://placehold.co/600x400/111111/E63946?text=Conference" alt="Conference event" />
+            <div class="event-body">
+              <h3>CloudScale Summit</h3>
+              <p>Dec 1, 2026 • Nexus Center</p>
+              <div class="event-footer"><span>$119.00</span><button class="btn add-cart" data-name="CloudScale Summit" data-price="119">Get Tickets</button></div>
+            </div>
+          </article>
+          <article class="event-card">
+            <img src="https://placehold.co/600x400/111111/E63946?text=Festival" alt="Festival event" />
+            <div class="event-body">
+              <h3>City Beats Festival</h3>
+              <p>Dec 20, 2026 • Riverfront Park</p>
+              <div class="event-footer"><span>$54.00</span><button class="btn add-cart" data-name="City Beats Festival" data-price="54">Get Tickets</button></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tickets">
+      <div class="container">
+        <h2>Ticket Tiers</h2>
+        <div class="tiers-grid">
+          <article class="tier-card">
+            <h3>General Admission</h3>
+            <ul>
+              <li>Standard entry access</li>
+              <li>Mobile digital ticket</li>
+              <li>Email support</li>
+            </ul>
+          </article>
+          <article class="tier-card">
+            <h3>Standard</h3>
+            <ul>
+              <li>Priority check-in</li>
+              <li>Flexible ticket transfer</li>
+              <li>Member-only offers</li>
+            </ul>
+          </article>
+          <article class="tier-card popular">
+            <span class="pill">Most Popular</span>
+            <h3>VIP</h3>
+            <ul>
+              <li>Front row / premium seating</li>
+              <li>Exclusive lounge access</li>
+              <li>VIP loyalty rewards</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wallet" id="wallet">
+      <div class="container wallet-grid">
+        <div>
+          <h2>Digital Wallet Ready</h2>
+          <p>Save tickets, coupons, membership cards, and loyalty passes instantly to your preferred wallet app.</p>
+        </div>
+        <div class="wallet-cards">
+          <article><h3> Apple Wallet</h3><p>Tap to save and scan at entry.</p></article>
+          <article><h3>🤖 Google Wallet</h3><p>Store passes and manage perks.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="cart-panel" id="cartPanel" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button id="closeCart" aria-label="Close cart">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items">
+      <p class="empty">No tickets selected yet.</p>
+    </div>
+    <div class="cart-footer">
+      <p>Total: <strong id="cartTotal">$0.00</strong></p>
+      <button class="btn btn-primary">Checkout</button>
+    </div>
+  </aside>
+
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+      <div>
+        <a href="#home" class="logo"><span class="logo-icon">🎟️</span><span>Tix4u</span></a>
+        <p>Secure digital ticketing for modern events.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#tickets">My Tickets</a>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <p>𝕏 • Instagram • Facebook</p>
+      </div>
+    </div>
+    <p class="copyright">© 2026 Tix4u. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
