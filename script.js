@@ -25,7 +25,6 @@ function openCart() {
   cartPanel.classList.add('open');
   cartPanel.setAttribute('aria-hidden', 'false');
   cartOverlay.classList.add('open');
-  cartOverlay.setAttribute('aria-hidden', 'false');
   cartTrigger.setAttribute('aria-expanded', 'true');
 }
 
@@ -33,7 +32,6 @@ function closeCartPanel() {
   cartPanel.classList.remove('open');
   cartPanel.setAttribute('aria-hidden', 'true');
   cartOverlay.classList.remove('open');
-  cartOverlay.setAttribute('aria-hidden', 'true');
   cartTrigger.setAttribute('aria-expanded', 'false');
 }
 
