@@ -288,8 +288,9 @@ h2 {
 }
 
 .qty-controls button {
-  width: 26px;
+  min-width: 26px;
   height: 26px;
+  padding: 0 0.5rem;
   border: 0;
   border-radius: 4px;
   background: #292929;

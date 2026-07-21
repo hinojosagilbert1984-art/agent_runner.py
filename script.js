@@ -32,7 +32,7 @@ function createCartItem(item) {
   controls.className = 'qty-controls';
 
   controls.append(
-    createCartButton('decrease', item.name, `Decrease quantity for ${item.name}`, '-')
+    createCartButton('decrease', item.name, `Decrease quantity for ${item.name}`, 'Less')
   );
 
   const qty = document.createElement('span');
@@ -40,8 +40,8 @@ function createCartItem(item) {
   controls.append(qty);
 
   controls.append(
-    createCartButton('increase', item.name, `Increase quantity for ${item.name}`, '+'),
-    createCartButton('remove', item.name, `Remove ${item.name}`, 'x')
+    createCartButton('increase', item.name, `Increase quantity for ${item.name}`, 'More'),
+    createCartButton('remove', item.name, `Remove ${item.name}`, 'Remove')
   );
 
   wrapper.append(title, price, controls);
