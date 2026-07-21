@@ -12,13 +12,11 @@ const cartCount = document.getElementById('cartCount');
 const toast = document.getElementById('toast');
 const contactForm = document.getElementById('contactForm');
 
-let toastTimer = null;
-
 function showToast(message) {
+  clearTimeout(toast.dataset.timer);
   toast.textContent = message;
   toast.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+  toast.dataset.timer = setTimeout(() => toast.classList.remove('show'), 3000);
 }
 
 function openCart() {
@@ -160,7 +158,10 @@ cartItems.addEventListener('click', (event) => {
 });
 
 document.querySelector('.cart-footer .btn-primary').addEventListener('click', () => {
-  if (!cart.size) return;
+  if (!cart.size) {
+    showToast('Your cart is empty.');
+    return;
+  }
   cart.clear();
   updateCartView();
   closeCartPanel();
@@ -170,10 +171,6 @@ document.querySelector('.cart-footer .btn-primary').addEventListener('click', ()
 if (contactForm) {
   contactForm.addEventListener('submit', (event) => {
     event.preventDefault();
-    const name = contactForm.elements['name'].value.trim();
-    const email = contactForm.elements['email'].value.trim();
-    const message = contactForm.elements['message'].value.trim();
-    if (!name || !email || !message) return;
     contactForm.reset();
     showToast('✉️ Message sent! We\'ll get back to you shortly.');
   });
