@@ -23,10 +23,10 @@ function createCartItem(item) {
   wrapper.className = 'cart-item';
 
   const title = document.createElement('strong');
-  title.innerText = item.name;
+  title.textContent = item.name;
 
   const price = document.createElement('p');
-  price.innerText = `$${item.price.toFixed(2)}`;
+  price.textContent = `$${item.price.toFixed(2)}`;
 
   const controls = document.createElement('div');
   controls.className = 'qty-controls';
@@ -36,7 +36,7 @@ function createCartItem(item) {
   );
 
   const qty = document.createElement('span');
-  qty.innerText = String(item.qty);
+  qty.textContent = String(item.qty);
   controls.append(qty);
 
   controls.append(
@@ -59,7 +59,7 @@ function updateCartView() {
   if (!entries.length) {
     const emptyState = document.createElement('p');
     emptyState.className = 'empty';
-    emptyState.innerText = 'No tickets selected yet.';
+    emptyState.textContent = 'No tickets selected yet.';
     cartItems.replaceChildren(emptyState);
     return;
   }
